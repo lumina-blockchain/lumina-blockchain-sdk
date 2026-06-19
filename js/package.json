@@ -1,0 +1,29 @@
+{
+  "name": "lumina-blockchain-sdk",
+  "version": "1.0.11",
+  "description": "Standard JavaScript SDK for Lumina Blockchain. Support wallet management, Ed25519 signing, and RPC interaction.",
+  "type": "module",
+  "main": "src/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boomsatu/lumina-blockchain-sdk.git"
+  },
+  "keywords": [
+    "lumina",
+    "blockchain",
+    "sdk",
+    "wallet",
+    "crypto",
+    "ed25519"
+  ],
+  "author": "Lumina Core Team",
+  "license": "MIT",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.3",
+    "@grpc/proto-loader": "^0.8.1",
+    "@noble/hashes": "^2.2.0",
+    "bech32": "^2.0.0",
+    "ethers": "^6.16.0",
+    "tweetnacl": "^1.0.3"
+  }
+}
