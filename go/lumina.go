@@ -19,7 +19,7 @@ import (
 // AddressPrefix adalah prefix Bech32m yang digunakan jaringan.
 // Harus sesuai dengan field `address_prefix` di genesis.json node.
 // Contoh valid: "lum", "lumina", "nod", "chain" (2-6 huruf kecil a-z)
-const AddressPrefix = "lum"
+const AddressPrefix = "big"
 
 // Helper: Bincode-compatible Varint Encoding
 func encodeVarint(value uint64) []byte {

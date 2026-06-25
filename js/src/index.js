@@ -8,7 +8,7 @@ import { blake3 } from '@noble/hashes/blake3.js';
  * Harus sesuai dengan field `address_prefix` di genesis.json node.
  * Contoh valid: 'lum', 'lumina', 'nod', 'chain' (2-6 huruf kecil a-z)
  */
-export const ADDRESS_PREFIX = 'lum';
+export const ADDRESS_PREFIX = 'big';
 
 // Helper: Bincode Varint Encoding (Rust compatibility)
 const encodeVarint = (value) => {

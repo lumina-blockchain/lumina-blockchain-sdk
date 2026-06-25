@@ -6,7 +6,7 @@ async function run() {
     const client = new LuminaGrpcClient("127.0.0.1:50051");
     
     // 1. Uji getAccountState
-    const testAddr = "lum1u68qksp3jf6pqe9wf6sayshr64cfk5ptq4vzph"; // Founder 3 (prefix: lum)
+    const testAddr = "big1u68qksp3jf6pqe9wf6sayshr64cfk5pt6drhkd"; // Founder 3 (prefix: big)
     console.log(`🔍 Mengirim getAccountState untuk ${testAddr}...`);
     const state = await client.getAccountState(testAddr);
     console.log("📥 [gRPC SDK Response] State:", state);
