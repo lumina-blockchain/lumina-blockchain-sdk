@@ -16,6 +16,11 @@ import (
 	"github.com/zeebo/blake3"
 )
 
+// AddressPrefix adalah prefix Bech32m yang digunakan jaringan.
+// Harus sesuai dengan field `address_prefix` di genesis.json node.
+// Contoh valid: "lum", "lumina", "nod", "chain" (2-6 huruf kecil a-z)
+const AddressPrefix = "lum"
+
 // Helper: Bincode-compatible Varint Encoding
 func encodeVarint(value uint64) []byte {
 	if value <= 250 {
@@ -54,7 +59,7 @@ func NewRandomWallet() (*Wallet, error) {
 	hash := blake3.Sum256(pub)
 	addrBytes := hash[:20]
 	words, _ := bech32.ConvertBits(addrBytes, 8, 5, true)
-	address, _ := EncodeBech32m("lumina", words)
+	address, _ := EncodeBech32m(AddressPrefix, words)
 
 	return &Wallet{
 		PrivateKey: priv,
@@ -79,7 +84,7 @@ func NewWalletFromHex(hexKey string) (*Wallet, error) {
 	hash := blake3.Sum256(pub)
 	addrBytes := hash[:20]
 	words, _ := bech32.ConvertBits(addrBytes, 8, 5, true)
-	address, _ := EncodeBech32m("lumina", words)
+	address, _ := EncodeBech32m(AddressPrefix, words)
 
 	return &Wallet{
 		PrivateKey: priv,

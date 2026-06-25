@@ -3,6 +3,13 @@ import { bech32m } from 'bech32';
 import nacl from 'tweetnacl';
 import { blake3 } from '@noble/hashes/blake3.js';
 
+/**
+ * Prefix address Bech32m yang digunakan oleh jaringan.
+ * Harus sesuai dengan field `address_prefix` di genesis.json node.
+ * Contoh valid: 'lum', 'lumina', 'nod', 'chain' (2-6 huruf kecil a-z)
+ */
+export const ADDRESS_PREFIX = 'lum';
+
 // Helper: Bincode Varint Encoding (Rust compatibility)
 const encodeVarint = (value) => {
   const v = BigInt(value);
@@ -33,7 +40,7 @@ export class LuminaUtils {
   static getZeroAddress() {
     const zeroBytes = new Uint8Array(20).fill(0);
     const words = bech32m.toWords(zeroBytes);
-    return bech32m.encode('lumina', words);
+    return bech32m.encode(ADDRESS_PREFIX, words);
   }
 
   // Convert Lumlets (smallest unit) to LUM string
@@ -53,11 +60,11 @@ export class LuminaUtils {
     return `${address.substring(0, chars + 7)}...${address.substring(address.length - chars)}`;
   }
 
-  // Validate Lumina address
+  // Validate Lumina address (prefix harus sesuai ADDRESS_PREFIX aktif)
   static isValidAddress(address) {
     try {
       const decoded = bech32m.decode(address);
-      return decoded.prefix === 'lumina';
+      return decoded.prefix === ADDRESS_PREFIX;
     } catch (e) {
       return false;
     }
@@ -95,7 +102,7 @@ export class LuminaWallet {
     const hash = blake3(this.keypair.publicKey);
     const addrBytes = hash.slice(0, 20);
     const words = bech32m.toWords(addrBytes);
-    return bech32m.encode('lumina', words);
+    return bech32m.encode(ADDRESS_PREFIX, words);
   }
 
   getAddress() {

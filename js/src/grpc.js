@@ -39,7 +39,7 @@ export class LuminaGrpcClient {
 
   /**
    * Mengambil saldo dan nonce untuk Bech32m address
-   * @param {string} address Bech32m address (lumina1...)
+   * @param {string} address Bech32m address (e.g. lum1...)
    * @returns {Promise<{balance: string, nonce: number, exists: boolean}>}
    */
   async getAccountState(address) {

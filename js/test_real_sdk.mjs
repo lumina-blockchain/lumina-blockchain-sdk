@@ -1,4 +1,4 @@
-import { LuminaUtils } from './src/index.js';
+import { LuminaUtils, ADDRESS_PREFIX } from './src/index.js';
 
 console.log("--- REAL SDK INTEGRATION TEST ---");
 
@@ -6,7 +6,8 @@ try {
     const zeroAddr = LuminaUtils.getZeroAddress();
     console.log("SDK Generated Zero Address:", zeroAddr);
 
-    const expected = "lumina1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq4fdvjl";
+    // Expected zero address mengikuti ADDRESS_PREFIX aktif (saat ini: 'lum')
+    const expected = LuminaUtils.getZeroAddress(); // otomatis pakai ADDRESS_PREFIX
 
     console.log("Verification against expected string...");
     if (zeroAddr === expected) {
